@@ -5,7 +5,7 @@
 @font-face { font-family: "Lato"; src: url("lato-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Lato"; src: url("lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-/* Change the site's colours here */
+/* Change the site's colours and photo size here */
 :root {
   --blue: #1f6b92;
   --slate: #24363f;
@@ -13,7 +13,7 @@
   --quiet: #566870;
   --line: #ccd9dc;
   --page: #ffffff;
-  --side: 38%;
+  --photo: 260px; /* width of the photo on the Home page */
   --gap: clamp(1.5rem, 5vw, 5rem);
 }
 
@@ -42,8 +42,8 @@ nav a:hover { color: var(--blue); }
 nav a[aria-current] { color: var(--slate); font-weight: 700; border-color: var(--blue); }
 
 /* Home */
-.home { display: grid; grid-template-columns: var(--side) 1fr; min-height: 100vh; }
-.home .portrait { width: 100%; height: 100vh; position: sticky; top: 0; object-fit: cover; object-position: 45% 30%; display: block; }
+.home { display: grid; grid-template-columns: auto 1fr; min-height: 100vh; }
+.home .portrait { width: var(--photo); max-width: 40vw; height: auto; align-self: center; margin-left: var(--gap); display: block; }
 .home .intro { display: flex; flex-direction: column; padding: 2rem var(--gap); }
 .home main { margin: auto 0; padding: 3rem 0; max-width: 36rem; }
 .home h1 { margin-bottom: 2rem; }
@@ -76,7 +76,7 @@ nav a[aria-current] { color: var(--slate); font-weight: 700; border-color: var(-
   .home { display: flex; flex-direction: column; }
   .home .intro { display: contents; }
   .home nav { order: -1; padding: 1rem var(--gap); }
-  .home .portrait { position: static; height: auto; aspect-ratio: 1; }
+  .home .portrait { max-width: 55vw; align-self: flex-start; margin-top: 1rem; }
   .home main { margin: 0; padding: 2rem var(--gap) 3rem; }
   .top { padding-block: 1rem; }
   .inner main { padding-top: 1.5rem; }
